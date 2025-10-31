@@ -1,0 +1,22 @@
+﻿@model IEnumerable<StudentTeacherAppointment.Models.Appointment>
+<h2>My Appointments</h2>
+<table>
+    <thead><tr><th>ID</th><th>Date</th><th>Time</th><th>Status</th><th>Action</th></tr></thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.AppointmentId</td>
+                <td>@a.AppointmentDate.ToShortDateString()</td>
+                <td>@a.AppointmentTime</td>
+                <td>@a.Status</td>
+                <td>
+                    @if (a.Status != "Canceled")
+                    {
+                        <form method="post" asp-action="Cancel"><input type="hidden" name="id" value="@a.AppointmentId" /><button type="submit">Cancel</button></form>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

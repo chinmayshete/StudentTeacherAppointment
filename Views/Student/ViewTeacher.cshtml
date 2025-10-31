@@ -1,0 +1,31 @@
+﻿@model StudentTeacherAppointment.Models.Teacher
+@{
+    var avail = ViewBag.Availabilities as List<StudentTeacherAppointment.Models.TeacherAvailability>;
+}
+<h2>@Model.FirstName @Model.LastName</h2>
+<h3>Available slots</h3>
+@if (avail != null && avail.Any())
+{
+    <ul>
+        @foreach (var a in avail)
+        {
+            <li>Day: @a.DayOfWeek, @a.StartTime - @a.EndTime</li>
+        }
+    </ul>
+}
+<form method="post" asp-action="Book">
+    <input type="hidden" name="teacherId" value="@Model.TeacherId" />
+    <div>
+        <label>Date</label>
+        <input type="date" name="date" />
+    </div>
+    <div>
+        <label>Time</label>
+        <input type="time" name="time" />
+    </div>
+    <div>
+        <label>Purpose</label>
+        <input name="purpose" />
+    </div>
+    <button type="submit">Book</button>
+</form>

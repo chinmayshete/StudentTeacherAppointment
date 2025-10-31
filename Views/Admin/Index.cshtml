@@ -1,0 +1,12 @@
+﻿@model IEnumerable<StudentTeacherAppointment.Models.User>
+<h2>Admin Dashboard</h2>
+<p>Total Appointments: @ViewBag.TotalAppointments</p>
+<table>
+    <thead><tr><th>ID</th><th>Email</th><th>Role</th></tr></thead>
+    <tbody>
+        @foreach (var u in Model)
+        {
+            <tr><td>@u.UserId</td><td>@u.Email</td><td>@u.Role</td></tr>
+        }
+    </tbody>
+</table>

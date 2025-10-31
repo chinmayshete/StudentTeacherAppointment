@@ -1,0 +1,17 @@
+﻿@model StudentTeacherAppointment.Models.TeacherAvailability
+<h2>Set Availability</h2>
+<form method="post" asp-action="SetAvailability">
+    <div>
+        <label>Day of Week (1=Mon)</label>
+        <input type="number" name="DayOfWeek" />
+    </div>
+    <div>
+        <label>Start Time (hh:mm)</label>
+        <input type="time" name="StartTime" />
+    </div>
+    <div>
+        <label>End Time (hh:mm)</label>
+        <input type="time" name="EndTime" />
+    </div>
+    <button type="submit">Save</button>
+</form>

@@ -1,0 +1,8 @@
+﻿@model IEnumerable<StudentTeacherAppointment.Models.Teacher>
+<h2>Teachers</h2>
+<ul>
+    @foreach (var t in Model)
+    {
+        <li>@t.FirstName @t.LastName - <a asp-controller="Student" asp-action="ViewTeacher" asp-route-id="@t.TeacherId">View</a></li>
+    }
+</ul>
